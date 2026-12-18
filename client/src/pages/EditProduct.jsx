@@ -1,0 +1,120 @@
+
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  getProductById,
+  updateProduct,
+} from "../services/productService";
+import "./ProductForm.css";
+
+
+function EditProduct() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
+    name: "",
+    slug: "",
+    description: "",
+    brand: "",
+    category: "",
+  });
+
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        const result = await getProductById(id);
+        const product = result.data;
+
+        setFormData({
+          name: product.name || "",
+          slug: product.slug || "",
+          description: product.description || "",
+          brand: product.brand || "",
+          category: product.category || "",
+        });
+      } catch {
+        setMessage("Failed to load product.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProduct();
+  }, [id]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    setMessage("");
+
+    try {
+      await updateProduct(id, formData);
+      setMessage("Product updated successfully!");
+
+      setTimeout(() => navigate(`/products/${id}`), 1000);
+    } catch (error) {
+      setMessage(
+        error.response?.data?.message || "Failed to update product"
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) return <h2 className="status-message">Loading...</h2>;
+
+  return (
+    <div className="product-form-page">
+        <form className="product-form" onSubmit={handleSubmit}>
+        <div className="form-heading">
+          <h1>Edit Product</h1>
+          <p>Update your product information.</p>
+        </div>
+
+        <label>Product Name</label>
+        <input name="name" value={formData.name}
+          onChange={handleChange} required />
+
+        <label>Product Slug</label>
+        <input name="slug" value={formData.slug}
+          onChange={handleChange} required />
+
+        <label>Description</label>
+        <textarea name="description" value={formData.description}
+          onChange={handleChange} required />
+
+        <div className="form-row">
+          <div>
+            <label>Brand</label>
+            <input name="brand" value={formData.brand}
+              onChange={handleChange} />
+          </div>
+
+          <div>
+            <label>Category</label>
+            <input name="category" value={formData.category}
+              onChange={handleChange} required />
+          </div>
+        </div>
+
+        <button type="submit" disabled={saving}>
+          {saving ? "Updating..." : "Update Product"}
+        </button>
+
+        {message && <p className="form-message">{message}</p>}
+      </form>
+    </div>
+  );
+}
+
+export default EditProduct;

@@ -1,0 +1,136 @@
+
+/* Navbar */
+.navbar {
+  background-color: #ffffff;
+  padding: 18px 5%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* Logo */
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #2563eb;
+}
+
+/* Search */
+.search-box {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 10px;
+  width: 200px;
+}
+
+.search-box button {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+/* Icons */
+.nav-icons {
+  display: flex;
+  gap: 20px;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+
+
+.back-button {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 20px;
+}
+
+.back-button:hover {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+  transform: translateX(-3px);
+}
+
+
+.global-navigation {
+  padding: 20px 5% 0;
+  display: flex;
+  align-items: center;
+}
+
+.global-navigation .back-button {
+  margin-bottom: 0;
+}
+
+.nav-icons {
+  align-items: center;
+}
+
+.nav-user {
+  font-size: 15px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.nav-link-plain {
+  font-size: 15px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.nav-link-plain:hover {
+  color: #2563eb;
+}
+
+.nav-button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
