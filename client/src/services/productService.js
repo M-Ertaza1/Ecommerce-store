@@ -34,3 +34,7 @@ export const deleteProduct = async (id) => {
   return response.data;
 };
 
+export const getMyProducts = async () => {
+  const response = await api.get("/products/mine");
+  return response.data;
+};

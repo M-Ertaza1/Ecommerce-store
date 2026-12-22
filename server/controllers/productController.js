@@ -1,11 +1,8 @@
-
 const Product = require("../models/Product");
 
-// Create Product Controller
 const createProduct = async (req, res) => {
   try {
-    const productData = req.body;
-
+    const productData = { ...req.body, seller: req.user.id };
     const product = await Product.create(productData);
 
     res.status(201).json({
@@ -13,144 +10,93 @@ const createProduct = async (req, res) => {
       message: "Product created successfully",
       data: product,
     });
-
   } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(400).json({ success: false, message: error.message });
   }
 };
 
-
-// Get All Products Controller
 const getAllProducts = async (req, res) => {
   try {
-    // Fetch all products from MongoDB
     const products = await Product.find();
 
-    // Send products in response
     res.status(200).json({
       success: true,
       totalProducts: products.length,
       data: products,
     });
-
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
-
-// Get Single Product By ID Controller
 const getProductById = async (req, res) => {
   try {
-    // Get product ID from URL
-    const productId = req.params.id;
+    const product = await Product.findById(req.params.id);
 
-    // Find product by ID in MongoDB
-    const product = await Product.findById(productId);
-
-    // Check if product exists
     if (!product) {
-      return res.status(404).json({
-        success: false,
-        message: "Product not found",
-      });
+      return res.status(404).json({ success: false, message: "Product not found" });
     }
 
-    // Send product details
-    res.status(200).json({
-      success: true,
-      data: product,
-    });
-
+    res.status(200).json({ success: true, data: product });
   } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(400).json({ success: false, message: error.message });
   }
 };
-
-
 
 const updateProduct = async (req, res) => {
   try {
-    // Get product ID from URL
-    const productId = req.params.id;
+    const { seller, ...updatedData } = req.body;
 
-    // Get updated data from request body
-    const updatedData = req.body;
-
-    // Find and update product
-    const product = await Product.findByIdAndUpdate(
-      productId,
+    const product = await Product.findOneAndUpdate(
+      { _id: req.params.id, seller: req.user.id },
       updatedData,
-      {
-        new: true,
-        runValidators: true,
-      }
+      { returnDocument: "after", runValidators: true }
     );
 
-    // Check if product exists
     if (!product) {
-      return res.status(404).json({
-        success: false,
-        message: "Product not found",
-      });
+      return res.status(404).json({ success: false, message: "Product not found" });
     }
 
-    // Send updated product
     res.status(200).json({
       success: true,
       message: "Product updated successfully",
       data: product,
     });
-
   } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(400).json({ success: false, message: error.message });
   }
 };
 
-// Delete Product
 const deleteProduct = async (req, res) => {
   try {
-    const product = await Product.findByIdAndDelete(req.params.id);
+    const product = await Product.findOneAndDelete({
+      _id: req.params.id,
+      seller: req.user.id,
+    });
 
     if (!product) {
-      return res.status(404).json({
-        success: false,
-        message: "Product not found",
-      });
+      return res.status(404).json({ success: false, message: "Product not found" });
     }
 
-    res.status(200).json({
-      success: true,
-      message: "Product deleted successfully",
-    });
+    res.status(200).json({ success: true, message: "Product deleted successfully" });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+const getMyProducts = async (req, res) => {
+  try {
+    const products = await Product.find({ seller: req.user.id });
+    res.status(200).json({ success: true, data: products });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
-
-// Export Controllers
 module.exports = {
   createProduct,
   getAllProducts,
   getProductById,
+  getMyProducts,
   updateProduct,
   deleteProduct,
 };
-  
-

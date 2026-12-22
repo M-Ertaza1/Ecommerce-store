@@ -17,23 +17,22 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Har input change par state update karo
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault(); // page reload hone se roko
+    e.preventDefault();
     setError("");
     setLoading(true);
 
     try {
       const result = await loginUser(formData);
 
-      login(result.data); // user ko context + localStorage mein save karo
-      navigate("/"); // home page par bhej do
+      localStorage.setItem("token", result.token);
+      login(result.data);
+      navigate("/");
     } catch (err) {
-      // Backend ka message dikhao, warna default message
       setError(err.response?.data?.message || "Something went wrong.");
     } finally {
       setLoading(false);

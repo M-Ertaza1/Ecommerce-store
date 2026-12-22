@@ -9,7 +9,7 @@ import {
 } from "react-icons/fa";
 
 import {
-  getAllProducts,
+  getMyProducts,
   deleteProduct,
 } from "../services/productService";
 
@@ -26,7 +26,7 @@ function ManageProducts() {
 
     const fetchProducts = async () => {
       try {
-        const result = await getAllProducts();
+        const result = await getMyProducts();
 
         if (!ignore) {
           setProducts(result.data);
