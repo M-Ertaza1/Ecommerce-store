@@ -8,24 +8,14 @@ const signup = async (req, res) => {
       fullName,
       email,
       contactNumber,
+      role,
       gender,
       dateOfBirth,
-      nationality,
-      address,
-      role,
       password,
       confirmPassword,
-      termsAccepted,
     } = req.body;
 
-    if (
-      !fullName ||
-      !email ||
-      !contactNumber ||
-      !password ||
-      !confirmPassword ||
-      !address
-    ) {
+    if (!fullName || !email || !contactNumber || !password || !confirmPassword) {
       return res.status(400).json({
         success: false,
         message: "Please provide all required fields.",
@@ -33,7 +23,6 @@ const signup = async (req, res) => {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     if (!emailRegex.test(email)) {
       return res.status(400).json({
         success: false,
@@ -42,7 +31,6 @@ const signup = async (req, res) => {
     }
 
     const phoneRegex = /^\+[1-9]\d{7,14}$/;
-
     if (!phoneRegex.test(contactNumber.trim())) {
       return res.status(400).json({
         success: false,
@@ -52,7 +40,6 @@ const signup = async (req, res) => {
 
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,128}$/;
-
     if (!passwordRegex.test(password)) {
       return res.status(400).json({
         success: false,
@@ -68,17 +55,9 @@ const signup = async (req, res) => {
       });
     }
 
-    if (termsAccepted !== true) {
-      return res.status(400).json({
-        success: false,
-        message: "You must accept Terms and Conditions.",
-      });
-    }
-
     const existingUser = await User.findOne({
       email: email.trim().toLowerCase(),
     });
-
     if (existingUser) {
       return res.status(409).json({
         success: false,
@@ -92,14 +71,10 @@ const signup = async (req, res) => {
       fullName,
       email,
       contactNumber,
+      role,
       gender,
       dateOfBirth,
-      nationality,
-      address,
-      role,
       password: hashedPassword,
-      termsAccepted: true,
-      termsAcceptedAt: new Date(),
     });
 
     const userData = newUser.toObject();
@@ -121,12 +96,10 @@ const signup = async (req, res) => {
     }
 
     if (error.name === "ValidationError") {
-      const messages = Object.values(error.errors).map((item) => item.message);
-
       return res.status(400).json({
         success: false,
         message: "Validation failed.",
-        errors: messages,
+        errors: Object.values(error.errors).map((item) => item.message),
       });
     }
 
@@ -152,16 +125,7 @@ const login = async (req, res) => {
       email: email.trim().toLowerCase(),
     }).select("+password");
 
-    if (!user) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid email or password.",
-      });
-    }
-
-    const isMatch = await bcrypt.compare(password, user.password);
-
-    if (!isMatch) {
+    if (!user || !(await bcrypt.compare(password, user.password))) {
       return res.status(401).json({
         success: false,
         message: "Invalid email or password.",
@@ -185,7 +149,6 @@ const login = async (req, res) => {
     });
   } catch (error) {
     console.error("Login Error:", error);
-
     return res.status(500).json({
       success: false,
       message: "Internal server error.",

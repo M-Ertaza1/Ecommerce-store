@@ -1,44 +1,17 @@
-
 const mongoose = require("mongoose");
-
 
 const specificationSchema = new mongoose.Schema(
   {
-    name: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    value: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+    name: { type: String, required: true, trim: true },
+    value: { type: String, required: true, trim: true },
   },
   { _id: false }
 );
 
-
-
 const variantSchema = new mongoose.Schema({
-  sku: {
-    type: String,
-    required: true,
-    trim: true,
-  },
-
-  attributes: {
-    type: [specificationSchema],
-    default: [],
-  },
-
-  price: {
-    type: Number,
-    required: true,
-    min: 0,
-  },
-
+  sku: { type: String, required: true, trim: true },
+  attributes: { type: [specificationSchema], default: [] },
+  price: { type: Number, required: true, min: 0 },
   discountPrice: {
     type: Number,
     min: 0,
@@ -49,7 +22,6 @@ const variantSchema = new mongoose.Schema({
       message: "Discount price must be less than regular price",
     },
   },
-
   stock: {
     type: Number,
     required: true,
@@ -59,23 +31,12 @@ const variantSchema = new mongoose.Schema({
       message: "Stock must be a whole number",
     },
   },
-
-  isActive: {
-    type: Boolean,
-    default: true,
-  },
+  isActive: { type: Boolean, default: true },
 });
-
-
 
 const productSchema = new mongoose.Schema(
   {
-    name: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
+    name: { type: String, required: true, trim: true },
     slug: {
       type: String,
       required: true,
@@ -83,34 +44,11 @@ const productSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
-
-    description: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    brand: {
-      type: String,
-      trim: true,
-    },
-
-    category: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    specifications: {
-      type: [specificationSchema],
-      default: [],
-    },
-
-    tags: {
-      type: [String],
-      default: [],
-    },
-
+    description: { type: String, required: true, trim: true },
+    brand: { type: String, trim: true },
+    category: { type: String, required: true, trim: true },
+    specifications: { type: [specificationSchema], default: [] },
+    tags: { type: [String], default: [] },
     variants: {
       type: [variantSchema],
       required: true,
@@ -121,19 +59,10 @@ const productSchema = new mongoose.Schema(
         message: "At least one product variant is required",
       },
     },
-
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
+    isActive: { type: Boolean, default: true },
+    seller: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
-
-
-const Product = mongoose.model("Product", productSchema);
-
-module.exports = Product;
+module.exports = mongoose.model("Product", productSchema);

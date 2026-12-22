@@ -1,29 +1,33 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createProduct } from "../services/productService";
 import "./ProductForm.css";
 
-
 function CreateProduct() {
   const navigate = useNavigate();
-
   const [formData, setFormData] = useState({
     name: "",
-    slug: "",
     description: "",
     brand: "",
     category: "",
     price: "",
     stock: "",
   });
-
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const makeSlug = (name) => {
+    const text = name
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+
+    return `${text || "product"}-${Date.now()}`;
   };
 
   const handleSubmit = async (e) => {
@@ -31,15 +35,16 @@ function CreateProduct() {
     setLoading(true);
     setMessage("");
 
+    const slug = makeSlug(formData.name);
     const productData = {
       name: formData.name,
-      slug: formData.slug,
+      slug,
       description: formData.description,
       brand: formData.brand,
       category: formData.category,
       variants: [
         {
-          sku: formData.slug.toUpperCase(),
+          sku: slug.toUpperCase(),
           price: Number(formData.price),
           stock: Number(formData.stock),
         },
@@ -49,13 +54,9 @@ function CreateProduct() {
     try {
       await createProduct(productData);
       setMessage("Product created successfully!");
-
-      setTimeout(() => navigate("/products"), 1000);
+      setTimeout(() => navigate("/manage-products"), 1000);
     } catch (error) {
-      setMessage(
-        error.response?.data?.message || "Failed to create product"
-      );
-    } finally {
+      setMessage(error.response?.data?.message || "Failed to create product");
       setLoading(false);
     }
   };
@@ -72,10 +73,6 @@ function CreateProduct() {
         <input name="name" value={formData.name} onChange={handleChange}
           placeholder="Enter product name" required />
 
-        <label>Product Slug</label>
-        <input name="slug" value={formData.slug} onChange={handleChange}
-          placeholder="nike-cotton-t-shirt" required />
-
         <label>Description</label>
         <textarea name="description" value={formData.description}
           onChange={handleChange} placeholder="Product description" required />
@@ -86,7 +83,6 @@ function CreateProduct() {
             <input name="brand" value={formData.brand}
               onChange={handleChange} placeholder="Nike" />
           </div>
-
           <div>
             <label>Category</label>
             <input name="category" value={formData.category}
@@ -100,7 +96,6 @@ function CreateProduct() {
             <input name="price" type="number" min="0"
               value={formData.price} onChange={handleChange} required />
           </div>
-
           <div>
             <label>Stock</label>
             <input name="stock" type="number" min="0"

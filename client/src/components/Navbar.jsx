@@ -1,6 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
 import { FaShoppingCart, FaSearch } from "react-icons/fa";
-
 import useAuth from "../hooks/useAuth";
 
 function Navbar() {
@@ -20,9 +19,9 @@ function Navbar() {
         <div className="nav-links">
           <Link to="/">Home</Link>
           <Link to="/products">Products</Link>
-
-          {/* Sirf login walon ko dikhao */}
-          {user && <Link to="/manage-products">Manage Products</Link>}
+          {user?.role === "seller" && (
+            <Link to="/manage-products">Manage Products</Link>
+          )}
         </div>
 
         <div className="search-box">
@@ -33,7 +32,9 @@ function Navbar() {
         <div className="nav-icons">
           {user ? (
             <>
-              <span className="nav-user">Hi, {user.fullName.split(" ")[0]}</span>
+              <span className="nav-user">
+                {user.fullName} ({user.role === "seller" ? "Seller" : "Buyer"})
+              </span>
               <button className="nav-button" onClick={handleLogout}>
                 Logout
               </button>
@@ -44,7 +45,6 @@ function Navbar() {
               <Link to="/signup" className="nav-button">Sign Up</Link>
             </>
           )}
-
           <FaShoppingCart />
         </div>
       </div>

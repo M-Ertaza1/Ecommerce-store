@@ -85,10 +85,6 @@ function EditProduct() {
         <input name="name" value={formData.name}
           onChange={handleChange} required />
 
-        <label>Product Slug</label>
-        <input name="slug" value={formData.slug}
-          onChange={handleChange} required />
-
         <label>Description</label>
         <textarea name="description" value={formData.description}
           onChange={handleChange} required />
