@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -18,7 +17,10 @@ function EditProduct() {
     description: "",
     brand: "",
     category: "",
+    price: "",
+    stock: "",
   });
+  const [variants, setVariants] = useState([]);
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -36,7 +38,10 @@ function EditProduct() {
           description: product.description || "",
           brand: product.brand || "",
           category: product.category || "",
+          price: product.variants[0]?.price ?? "",
+          stock: product.variants[0]?.stock ?? "",
         });
+        setVariants(product.variants);
       } catch {
         setMessage("Failed to load product.");
       } finally {
@@ -57,8 +62,17 @@ function EditProduct() {
     setSaving(true);
     setMessage("");
 
+    const { price, stock, ...productInfo } = formData;
+
+    // Pehle variant mein nayi price/stock, baqi sab waisa hi
+    const updatedVariants = variants.map((variant, index) =>
+      index === 0
+        ? { ...variant, price: Number(price), stock: Number(stock) }
+        : variant
+    );
+
     try {
-      await updateProduct(id, formData);
+      await updateProduct(id, { ...productInfo, variants: updatedVariants });
       setMessage("Product updated successfully!");
 
       setTimeout(() => navigate(`/products/${id}`), 1000);
@@ -103,7 +117,21 @@ function EditProduct() {
           </div>
         </div>
 
-        <button type="submit" disabled={saving}>
+        <div className="form-row">
+          <div>
+            <label>Price (Rs.)</label>
+            <input name="price" type="number" min="0" step="any"
+              value={formData.price} onChange={handleChange} required />
+          </div>
+
+          <div>
+            <label>Stock</label>
+            <input name="stock" type="number" min="0" step="1"
+              value={formData.stock} onChange={handleChange} required />
+          </div>
+        </div>
+
+        <button type="submit" disabled={saving || variants.length === 0}>
           {saving ? "Updating..." : "Update Product"}
         </button>
 

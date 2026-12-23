@@ -10,7 +10,12 @@ function ProtectedRoute({ children }) {
     return <Navigate to="/login" replace />;
   }
 
-  // Login hai to jo page maanga tha wahi dikhao
+  // Seller nahi hai to home page par bhej do
+  if (user.role !== "seller") {
+    return <Navigate to="/" replace />;
+  }
+
+  // Seller hai to jo page maanga tha wahi dikhao
   return children;
 }
 
