@@ -1,12 +1,20 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAllProducts } from "../services/productService";
+import ProductFilter from "../components/ProductFilter";
+import filterProducts from "../utils/filterProducts";
 import "./Products.css";
 
 function Products() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [filters, setFilters] = useState({
+    search: "",
+    category: "",
+    minPrice: "",
+    maxPrice: "",
+  });
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -26,6 +34,8 @@ function Products() {
   if (loading) return <h2 className="status-message">Loading Products...</h2>;
   if (error) return <h2 className="status-message">{error}</h2>;
 
+  const filteredProducts = filterProducts(products, filters);
+
   return (
     <div className="products-page">
       <div className="products-heading">
@@ -33,14 +43,22 @@ function Products() {
           <h1>Our Products</h1>
           <p>Explore our latest collection</p>
         </div>
-        <span>{products.length} Products Available</span>
+        <span>{filteredProducts.length} Products Available</span>
       </div>
+
+      <ProductFilter
+        products={products}
+        filters={filters}
+        onChange={setFilters}
+      />
 
       {products.length === 0 ? (
         <p>No products available.</p>
+      ) : filteredProducts.length === 0 ? (
+        <p>No products match your search.</p>
       ) : (
         <div className="products-grid">
-          {products.map((product) => (
+          {filteredProducts.map((product) => (
             <div className="product-card" key={product._id}>
               <div className="product-image-placeholder">
                 {product.name.charAt(0)}

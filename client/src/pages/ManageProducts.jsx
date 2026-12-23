@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -13,12 +12,20 @@ import {
   deleteProduct,
 } from "../services/productService";
 
+import ProductFilter from "../components/ProductFilter";
+import filterProducts from "../utils/filterProducts";
 import "./ManageProducts.css";
 
 function ManageProducts() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [filters, setFilters] = useState({
+    search: "",
+    category: "",
+    minPrice: "",
+    maxPrice: "",
+  });
 
   // Fetch Products
   useEffect(() => {
@@ -73,6 +80,8 @@ function ManageProducts() {
     }
   };
 
+  const filteredProducts = filterProducts(products, filters);
+
   return (
     <div className="manage-page">
 
@@ -91,12 +100,20 @@ function ManageProducts() {
         <h3>Total Products: {products.length}</h3>
       </div>
 
+      <ProductFilter
+        products={products}
+        filters={filters}
+        onChange={setFilters}
+      />
+
       {loading ? (
         <h3>Loading products...</h3>
       ) : error ? (
         <h3>{error}</h3>
       ) : products.length === 0 ? (
         <p>No products available.</p>
+      ) : filteredProducts.length === 0 ? (
+        <p>No products match your search.</p>
       ) : (
         <div className="manage-table-wrapper">
           <table className="manage-table">
@@ -112,7 +129,7 @@ function ManageProducts() {
             </thead>
 
             <tbody>
-              {products.map((product) => (
+              {filteredProducts.map((product) => (
                 <tr key={product._id}>
                   <td>{product.name}</td>
                   <td>{product.brand || "N/A"}</td>

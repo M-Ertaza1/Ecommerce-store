@@ -1,0 +1,28 @@
+.product-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.product-filter input,
+.product-filter select,
+.product-filter button {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.product-filter input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+}
+
+.product-filter select {
+  text-transform: capitalize;
+}
+
+.product-filter button {
+  cursor: pointer;
+}
