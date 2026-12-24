@@ -21,6 +21,7 @@ function EditProduct() {
     price: "",
     stock: "",
     image: "",
+    visibility: "public",
   });
   const [uploading, setUploading] = useState(false);
   const [variants, setVariants] = useState([]);
@@ -44,6 +45,7 @@ function EditProduct() {
           price: product.variants[0]?.price ?? "",
           stock: product.variants[0]?.stock ?? "",
           image: product.image || "",
+          visibility: product.visibility || "public",
         });
         setVariants(product.variants);
       } catch {
@@ -109,6 +111,13 @@ function EditProduct() {
           uploading={uploading}
           setUploading={setUploading}
         />
+
+        <label>Visibility</label>
+        <select name="visibility" value={formData.visibility}
+          onChange={handleChange}>
+          <option value="public">Public (sab ko nazar aaye)</option>
+          <option value="private">Private (sirf mujhe)</option>
+        </select>
 
         <label>Description</label>
         <textarea name="description" value={formData.description}

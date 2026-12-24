@@ -14,6 +14,7 @@ function CreateProduct() {
     price: "",
     stock: "",
     image: "",
+    visibility: "public",
   });
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
@@ -46,6 +47,7 @@ function CreateProduct() {
       brand: formData.brand,
       category: formData.category,
       image: formData.image,
+      visibility: formData.visibility,
       variants: [
         {
           sku: slug.toUpperCase(),
@@ -83,6 +85,13 @@ function CreateProduct() {
           uploading={uploading}
           setUploading={setUploading}
         />
+
+        <label>Visibility</label>
+        <select name="visibility" value={formData.visibility}
+          onChange={handleChange}>
+          <option value="public">Public (sab ko nazar aaye)</option>
+          <option value="private">Private (sirf mujhe)</option>
+        </select>
 
         <label>Description</label>
         <textarea name="description" value={formData.description}

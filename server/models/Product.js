@@ -61,6 +61,11 @@ const productSchema = new mongoose.Schema(
       },
     },
     isActive: { type: Boolean, default: true },
+    visibility: {
+      type: String,
+      enum: ["public", "private"],
+      default: "public",
+    },
     seller: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true }

@@ -16,7 +16,12 @@ const createProduct = async (req, res) => {
 
 const getAllProducts = async (req, res) => {
   try {
-    const products = await Product.find().populate("seller", "fullName");
+    // Public sab ko, private sirf apne seller ko
+    const filter = { visibility: { $ne: "private" } };
+
+    const products = await Product.find(
+      req.user ? { $or: [filter, { seller: req.user.id }] } : filter
+    ).populate("seller", "fullName");
     res.status(200).json({
       success: true,
       totalProducts: products.length,
@@ -33,7 +38,11 @@ const getProductById = async (req, res) => {
       "seller",
       "fullName"
     );
-    if (!product) {
+    const isHidden =
+      product?.visibility === "private" &&
+      product.seller?._id.toString() !== req.user?.id;
+
+    if (!product || isHidden) {
       return res.status(404).json({ success: false, message: "Product not found" });
     }
     res.status(200).json({ success: true, data: product });

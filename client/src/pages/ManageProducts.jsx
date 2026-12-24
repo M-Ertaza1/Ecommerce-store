@@ -131,7 +131,10 @@ function ManageProducts() {
             <tbody>
               {filteredProducts.map((product) => (
                 <tr key={product._id}>
-                  <td>{product.name}</td>
+                  <td>
+                    {product.name}
+                    {product.visibility === "private" && " (Private)"}
+                  </td>
                   <td>{product.brand || "N/A"}</td>
                   <td>{product.category}</td>
 

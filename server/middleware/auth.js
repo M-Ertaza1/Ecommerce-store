@@ -19,4 +19,10 @@ const sellerOnly = (req, res, next) => {
   next();
 };
 
-module.exports = { protect, sellerOnly };
+const optionalAuth = (req, res, next) => {
+  if (!req.headers.authorization) return next();
+
+  protect(req, res, next);
+};
+
+module.exports = { protect, sellerOnly, optionalAuth };
