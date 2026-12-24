@@ -28,7 +28,7 @@ function Navbar() {
           {user ? (
             <>
               <span className="nav-user">
-                {user.fullName} ({user.role === "seller" ? "Seller" : "Buyer"})
+                Hello,{user.fullName} ({user.role === "seller" ? "Seller" : "Buyer"})
               </span>
               <button className="nav-button" onClick={handleLogout}>
                 Logout
