@@ -4,6 +4,7 @@ import {
   getProductById,
   updateProduct,
 } from "../services/productService";
+import ImageUpload from "../components/ImageUpload";
 import "./ProductForm.css";
 
 
@@ -19,7 +20,9 @@ function EditProduct() {
     category: "",
     price: "",
     stock: "",
+    image: "",
   });
+  const [uploading, setUploading] = useState(false);
   const [variants, setVariants] = useState([]);
 
   const [loading, setLoading] = useState(true);
@@ -40,6 +43,7 @@ function EditProduct() {
           category: product.category || "",
           price: product.variants[0]?.price ?? "",
           stock: product.variants[0]?.stock ?? "",
+          image: product.image || "",
         });
         setVariants(product.variants);
       } catch {
@@ -99,6 +103,13 @@ function EditProduct() {
         <input name="name" value={formData.name}
           onChange={handleChange} required />
 
+        <ImageUpload
+          image={formData.image}
+          onUpload={(url) => setFormData((prev) => ({ ...prev, image: url }))}
+          uploading={uploading}
+          setUploading={setUploading}
+        />
+
         <label>Description</label>
         <textarea name="description" value={formData.description}
           onChange={handleChange} required />
@@ -131,7 +142,7 @@ function EditProduct() {
           </div>
         </div>
 
-        <button type="submit" disabled={saving || variants.length === 0}>
+        <button type="submit" disabled={saving || uploading || variants.length === 0}>
           {saving ? "Updating..." : "Update Product"}
         </button>
 

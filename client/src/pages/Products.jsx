@@ -61,7 +61,11 @@ function Products() {
           {filteredProducts.map((product) => (
             <div className="product-card" key={product._id}>
               <div className="product-image-placeholder">
-                {product.name.charAt(0)}
+                {product.image ? (
+                  <img src={product.image} alt={product.name} />
+                ) : (
+                  product.name.charAt(0)
+                )}
               </div>
               <div className="product-card-info">
                 <span className="product-category">{product.category}</span>

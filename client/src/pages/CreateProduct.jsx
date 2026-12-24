@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createProduct } from "../services/productService";
+import ImageUpload from "../components/ImageUpload";
 import "./ProductForm.css";
 
 function CreateProduct() {
@@ -12,7 +13,9 @@ function CreateProduct() {
     category: "",
     price: "",
     stock: "",
+    image: "",
   });
+  const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -42,6 +45,7 @@ function CreateProduct() {
       description: formData.description,
       brand: formData.brand,
       category: formData.category,
+      image: formData.image,
       variants: [
         {
           sku: slug.toUpperCase(),
@@ -73,6 +77,13 @@ function CreateProduct() {
         <input name="name" value={formData.name} onChange={handleChange}
           placeholder="Enter product name" required />
 
+        <ImageUpload
+          image={formData.image}
+          onUpload={(url) => setFormData((prev) => ({ ...prev, image: url }))}
+          uploading={uploading}
+          setUploading={setUploading}
+        />
+
         <label>Description</label>
         <textarea name="description" value={formData.description}
           onChange={handleChange} placeholder="Product description" required />
@@ -103,7 +114,7 @@ function CreateProduct() {
           </div>
         </div>
 
-        <button type="submit" disabled={loading}>
+        <button type="submit" disabled={loading || uploading}>
           {loading ? "Creating..." : "Create Product"}
         </button>
 

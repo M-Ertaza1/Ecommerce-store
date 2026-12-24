@@ -3,7 +3,6 @@ require("dotenv").config();
 const express = require("express");
 const connectDB = require("./config/db");
 
-// Import Product Routes
 const productRoutes = require("./routes/productRoutes");
 
 const app = express();
@@ -15,6 +14,7 @@ app.use(cors());
 
 
 app.use("/api/products", productRoutes);
+app.use("/api/upload", require("./routes/uploadRoutes"));
 
 
 app.get("/", (req, res) => {

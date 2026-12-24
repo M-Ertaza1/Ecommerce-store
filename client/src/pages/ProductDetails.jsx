@@ -31,7 +31,13 @@ function ProductDetails() {
   return (
     <div className="details-page">
       <div className="details-container">
-        <div className="details-image">{product.name.charAt(0)}</div>
+        <div className="details-image">
+          {product.image ? (
+            <img src={product.image} alt={product.name} />
+          ) : (
+            product.name.charAt(0)
+          )}
+        </div>
 
         <div className="details-content">
           <span className="details-category">{product.category}</span>

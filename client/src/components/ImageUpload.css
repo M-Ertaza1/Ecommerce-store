@@ -1,0 +1,12 @@
+.image-upload img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.image-upload-error {
+  color: #c0392b;
+}
