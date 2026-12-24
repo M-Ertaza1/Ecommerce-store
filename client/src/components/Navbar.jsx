@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { FaShoppingCart, FaSearch } from "react-icons/fa";
+import { FaShoppingCart } from "react-icons/fa";
 import useAuth from "../hooks/useAuth";
 
 function Navbar() {
@@ -22,11 +22,6 @@ function Navbar() {
           {user?.role === "seller" && (
             <Link to="/manage-products">Manage Products</Link>
           )}
-        </div>
-
-        <div className="search-box">
-          <input type="text" placeholder="Search products..." />
-          <button><FaSearch /></button>
         </div>
 
         <div className="nav-icons">
